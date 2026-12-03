@@ -50,20 +50,13 @@ canvas {
   padding-block: 1.5rem;
   text-align: center;
 }
-.dedication {
-  margin: 0 0 1.25rem;
-  color: #f3b4c6;
-  text-transform: uppercase;
-  letter-spacing: .19em;
-  font-size: .875rem;
-  font-weight: 600;
-}
 h1 {
   margin: 0;
   font: 400 clamp(3.2rem, 6.3vw, 6.2rem)/.96 Georgia, serif;
   letter-spacing: -.06em;
 }
-h1 em { display: block; color: #f3a5bb; font-weight: 400; }
+#gift-name { color: #f3a5bb; }
+#bloom { pointer-events: none; }
 details { margin-top: 2rem; }
 summary {
   display: inline-flex;
@@ -101,9 +94,7 @@ details[open] .close-label { display: inline; }
 @media (max-width: 740px) {
   .gift { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 1rem 1.25rem 2rem; }
   .message { width: 100%; margin-inline: auto; padding-block: 0; text-align: center; }
-  .dedication { margin-bottom: .85rem; }
   h1 { font-size: clamp(2.9rem, 11vw, 5rem); }
-  h1 em { display: inline; white-space: nowrap; }
   details { margin-top: 1.3rem; }
   .letter { margin-inline: auto; text-align: start; }
 }
@@ -149,16 +140,26 @@ details[open] .close-label { display: inline; }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gift:has(details[open]) .art {
-    animation: bloom 1.65s cubic-bezier(.22, .61, .36, 1) both;
+  .gift:has(details[open]) :is(.fallback, #gl) {
+    animation: bouquet-reveal 2.5s cubic-bezier(.22, .61, .36, 1) both;
   }
-  @keyframes bloom {
-    from { opacity: 0; clip-path: inset(86% 0 0); scale: .78; }
-    30% { opacity: 1; }
-    to { opacity: 1; clip-path: inset(0); scale: 1; }
+  .gift:has(details[open]) .fallback {
+    animation: bouquet-reveal 2.5s cubic-bezier(.22, .61, .36, 1) both, breathe 8s 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes bouquet-reveal {
+    0%, 19% { opacity: 0; scale: .86; filter: brightness(1.7); }
+    55% { opacity: .35; }
+    76% { filter: brightness(1.25); }
+    100% { opacity: 1; scale: 1; filter: brightness(1); }
+  }
+  .gift:has(details[open]) .letter {
+    animation: letter-in 950ms 350ms ease-out both;
+  }
+  @keyframes letter-in {
+    from { opacity: 0; translate: 0 .75rem; }
+    to { opacity: 1; translate: 0 0; }
   }
 }
-.gift:has(details[open]) .dedication,
 .gift:has(details[open]) h1 {
   position: absolute;
   width: 1px;

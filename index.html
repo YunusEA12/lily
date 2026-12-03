@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160f16">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Ein paar Blumen und ein kleiner Brief für dich.">
-  <title>Ein paar Blumen für dich</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="letter.js?v=3"></script>
+  <meta name="description" content="Eine kleine Überraschung für dich.">
+  <title>Für dich ♡</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="letter.js?v=4"></script>
+  <script defer src="bloom.js"></script>
 </head>
 <body>
   <main class="gift">
     <div class="art" aria-hidden="true">
       <img class="fallback" src="lilien.webp" width="880" height="960" alt="">
       <canvas id="gl"></canvas>
+      <canvas id="bloom"></canvas>
     </div>
     <section class="message" aria-labelledby="gift-title">
-      <p class="dedication" id="dedication">Für dich</p>
-      <h1 id="gift-title">Ein paar Blumen <em>für dich.</em></h1>
+      <h1 id="gift-title">Für dich<span id="gift-name"></span></h1>
       <details>
         <summary><span aria-hidden="true">♡</span> <span class="open-label">Brief öffnen</span><span class="close-label">Brief schließen</span></summary>
         <div class="letter">
