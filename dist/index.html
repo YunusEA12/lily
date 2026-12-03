@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f16">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Ein paar Blumen und ein kleiner Brief für dich.">
+  <title>Ein paar Blumen für dich</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="letter.js"></script>
+  <script defer src="lily.js"></script>
+</head>
+<body>
+  <main class="gift">
+    <div class="art" aria-hidden="true">
+      <img class="fallback" src="lilien.webp" width="880" height="960" alt="">
+      <canvas id="gl"></canvas>
+    </div>
+    <section class="message" aria-labelledby="gift-title">
+      <p class="dedication" id="dedication">Für dich</p>
+      <h1 id="gift-title">Ein paar Blumen <em>für dich.</em></h1>
+      <details>
+        <summary><span aria-hidden="true">♡</span> <span class="open-label">Brief öffnen</span><span class="close-label">Brief schließen</span></summary>
+        <div class="letter">
+          <p>Ich liebe dich<span id="letter-name"></span>.</p>
+          <p>Ich mag es, wie selbst ein ganz normaler Tag mit dir zu einem schönen wird. Ich bin froh, dass es dich gibt.</p>
+          <p class="signature" id="signature" hidden></p>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
