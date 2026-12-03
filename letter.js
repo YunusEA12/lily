@@ -15,3 +15,17 @@ function personalizeLetter() {
 
 personalizeLetter();
 addEventListener('hashchange', personalizeLetter);
+
+const letter = document.querySelector('.message details');
+
+function loadLilyArtwork() {
+  if (!letter.open) return;
+
+  letter.removeEventListener('toggle', loadLilyArtwork);
+  const script = document.createElement('script');
+  script.src = 'lily.js';
+  document.head.append(script);
+}
+
+letter.addEventListener('toggle', loadLilyArtwork);
+loadLilyArtwork();

@@ -12,17 +12,15 @@ body { margin: 0; }
   min-height: 100svh;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   align-items: center;
   padding: clamp(1.25rem, 5vw, 5rem);
 }
 .art {
   position: relative;
-  height: clamp(24rem, 80svh, 52rem);
-  display: grid;
-  place-items: center;
+  display: none;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 49%, #3b202f, #241520 43%, transparent 72%);
 }
 .fallback {
   position: absolute;
@@ -50,6 +48,7 @@ canvas {
 .message {
   max-width: 32rem;
   padding-block: 1.5rem;
+  text-align: center;
 }
 .dedication {
   margin: 0 0 1.25rem;
@@ -101,7 +100,6 @@ details[open] .close-label { display: inline; }
 
 @media (max-width: 740px) {
   .gift { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 1rem 1.25rem 2rem; }
-  .art { height: clamp(13rem, 48svh, 28rem); }
   .message { width: 100%; margin-inline: auto; padding-block: 0; text-align: center; }
   .dedication { margin-bottom: .85rem; }
   h1 { font-size: clamp(2.9rem, 11vw, 5rem); }
@@ -113,23 +111,52 @@ details[open] .close-label { display: inline; }
 .gift:has(details[open]) {
   width: 100%;
   min-height: 100dvh;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(16rem, 1fr) auto;
-  align-items: stretch;
+  grid-template-areas: "scene";
+  grid-template-rows: minmax(100dvh, auto);
+  align-content: stretch;
   padding: 0;
   background: radial-gradient(ellipse at 50% 40%, #402231, #241520 48%, #160f16 80%);
 }
 .gift:has(details[open]) .art {
-  height: auto;
-  min-height: 0;
+  grid-area: scene;
+  display: block;
+  justify-self: stretch;
+  align-self: stretch;
   overflow: hidden;
-  background: none;
+}
+.gift:has(details[open]) .art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(45%, 22rem);
+  background: linear-gradient(transparent, #160f16dd 90%);
+  pointer-events: none;
 }
 .gift:has(details[open]) .message {
+  grid-area: scene;
+  align-self: end;
+  z-index: 1;
   width: min(100%, 38rem);
-  margin-inline: auto;
+  max-width: 38rem;
   padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
-  text-align: center;
+  text-shadow: 0 1px 5px #160f16, 0 1px 14px #160f16;
+}
+@media (max-width: 740px) {
+  .gift:has(details[open]) :is(canvas, .fallback) {
+    inset: 0 auto auto 50%;
+    width: 112%;
+    translate: -50% -6%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift:has(details[open]) .art {
+    animation: bloom 1.65s cubic-bezier(.22, .61, .36, 1) both;
+  }
+  @keyframes bloom {
+    from { opacity: 0; clip-path: inset(86% 0 0); scale: .78; }
+    30% { opacity: 1; }
+    to { opacity: 1; clip-path: inset(0); scale: 1; }
+  }
 }
 .gift:has(details[open]) .dedication,
 .gift:has(details[open]) h1 {
