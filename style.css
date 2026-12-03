@@ -109,3 +109,52 @@ details[open] .close-label { display: inline; }
   details { margin-top: 1.3rem; }
   .letter { margin-inline: auto; text-align: start; }
 }
+
+.gift:has(details[open]) {
+  width: 100%;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(16rem, 1fr) auto;
+  align-items: stretch;
+  padding: 0;
+  background: radial-gradient(ellipse at 50% 40%, #402231, #241520 48%, #160f16 80%);
+}
+.gift:has(details[open]) .art {
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  background: none;
+}
+.gift:has(details[open]) .message {
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.gift:has(details[open]) .dedication,
+.gift:has(details[open]) h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gift:has(details[open]) details {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+}
+.gift:has(details[open]) .letter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 32rem;
+  text-align: center;
+}
+.gift:has(details[open]) .letter p:first-child {
+  font-size: clamp(1.7rem, 4vw, 2.65rem);
+}
